@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oyunlarımız</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, sans-serif;
+      background: #fff7e6;
+      color: #333;
+    }
+    h1 { text-align: center; font-size: 2.2rem; margin: 0 0 24px; }
+    ul {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    a {
+      display: block;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--renk);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: bold;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+    }
+    a:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2); }
+    .emoji { font-size: 3rem; display: block; }
+    .aciklama { display: block; font-size: 1rem; font-weight: normal; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>🎮 Oyunlarımız</h1>
+  <ul id="oyunlar"></ul>
+  <script>
+    // Yeni oyun eklemek için bu diziye bir satır ekle.
+    const oyunlar = [
+      { ad: "Kaplan Macerası", aciklama: "", repo: "kaplan-macerasi", emoji: "🐯" },
+      { ad: "Zıpzıp Goril", aciklama: "", repo: "zip-zip-goril", emoji: "🦍" },
+      { ad: "Megalodon", aciklama: "", repo: "megalodon", emoji: "🦈" },
+      { ad: "Metamorfoz", aciklama: "", repo: "metamorfoz", emoji: "🐛" },
+      { ad: "Bebek Ejderha", aciklama: "", repo: "bebek-ejderha", emoji: "🐉" },
+      { ad: "Osimhen: Belgrad Ormanı", aciklama: "", repo: "okcu-osimhen", emoji: "🏹" },
+    ];
+
+    const renkler = ["#ff6b6b", "#4dabf7", "#51cf66", "#fcc419", "#cc5de8", "#ff922b"];
+    const liste = document.getElementById("oyunlar");
+    oyunlar.forEach((oyun, i) => {
+      const a = document.createElement("a");
+      a.href = `https://myss-oyunlar.github.io/${oyun.repo}/`;
+      a.style.setProperty("--renk", renkler[i % renkler.length]);
+      a.innerHTML = `<span class="emoji"></span><span class="ad"></span><span class="aciklama"></span>`;
+      a.querySelector(".emoji").textContent = oyun.emoji;
+      a.querySelector(".ad").textContent = oyun.ad;
+      a.querySelector(".aciklama").textContent = oyun.aciklama;
+      const li = document.createElement("li");
+      li.appendChild(a);
+      liste.appendChild(li);
+    });
+  </script>
+</body>
+</html>
